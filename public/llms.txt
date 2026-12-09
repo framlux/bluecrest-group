@@ -1,0 +1,37 @@
+# BlueCrest Group
+
+> BlueCrest Group is a fractional CFO and accounting firm based in Newport Beach, California, providing fractional CFO services, controller oversight, and bookkeeping to growing businesses in Orange County and across the United States. It is led by Josh Miller, Principal. BlueCrest Group is not affiliated with BlueCrest Capital Management (the hedge fund) or BlueCrest Inc. (the mailing technology company in Danbury, Connecticut).
+
+## About
+
+- Legal/business name: BlueCrest Group
+- Principal: Josh Miller
+- Founded: July 2025
+- Location: Newport Beach, California (service-area business; clients served across the United States)
+- Phone: (949) 438-3418
+- Website: https://bluecrest-group.com/
+
+## Services
+
+- Fractional CFO: financial strategy, cash flow planning, budgeting and forecasting, and decision support for owners of growing businesses.
+- Controller oversight: oversight of the monthly close, account reconciliations, and preparation of financial statements.
+- Bookkeeping: cleanup of past-due books, ongoing monthly bookkeeping, and monthly bookkeeping with controller oversight.
+- Payment Management: credit card processing and merchant account management, delivered in three layers. A one-time Payment Health Audit reviews processing statements and fees, the effective rate, reserve exposure, the chargeback ratio against Visa and Mastercard thresholds. Stabilization & Placement fixes the underwriting file and website compliance, places a dedicated MID through BlueCrest's processor and bank connections, sets up backup MIDs so the business runs on a small portfolio of accounts (a primary account plus backups, with volume spread and moved between them), and places additional MIDs when a business needs more accounts for growth, a new product line, or a new sales channel, and puts MID routing and health monitoring in place through BlueCrest's MID routing and health monitoring platform, which gives each MID one health score from 0 to 100, updated continuously, and routes transactions to the healthiest available account, which can improve authorization rates by 2 to 5%. Those extra approvals are completed sales from customers the business already has, so revenue grows without adding new clients. Ongoing Payment Oversight adds a payments section to the monthly controller report covering fees as a percentage of sales, authorization rate, chargeback ratio, reserves held and released, MID health trend, and payouts reconciled to the books.
+
+## Industries served
+
+- Real estate (including multi-entity portfolios)
+- Startups
+- E-commerce and direct-to-consumer businesses
+- Health and wellness businesses
+
+## Pricing
+
+Engagements are scoped individually. Pricing depends on the scope of work and is quoted on a short scoping call; BlueCrest Group does not publish fixed prices or price ranges.
+
+## Key pages
+
+- Home: https://bluecrest-group.com/
+- Bookkeeping and reconciliation services: https://bluecrest-group.com/services/bookkeeping-and-reconciliation
+- Credit card processing and merchant account management: https://bluecrest-group.com/services/merchant-account-management
+- Stripe account closed, what to do next: https://bluecrest-group.com/services/merchant-account-management/stripe-account-closed

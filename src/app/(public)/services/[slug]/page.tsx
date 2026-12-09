@@ -18,7 +18,8 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return services.map((service) => ({
+  // Custom pages have their own route folder.
+  return services.filter((service) => !service.customPage).map((service) => ({
     slug: service.slug,
   }));
 }
@@ -44,7 +45,7 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
 
-  if (!service) {
+  if (!service || service.customPage) {
     notFound();
   }
 

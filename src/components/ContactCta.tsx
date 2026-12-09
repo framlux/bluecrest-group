@@ -2,25 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CONTACT_CTA_LABEL, contactCtaHref } from "@/lib/cta";
+import { contactCtaHref, contactCtaLabel } from "@/lib/cta";
 
 export default function ContactCta({
   className,
   onClick,
   icon,
-  label = CONTACT_CTA_LABEL,
+  label,
 }: {
   className?: string;
   onClick?: () => void;
   icon?: React.ReactNode;
-  /** Only for the documented exceptions (About and case study pages read "Contact Us"). */
+  /**
+   * Only for the documented exceptions (About and case study pages read "Contact Us").
+   * Without it, the label comes from contactCtaLabel() in cta.ts.
+   */
   label?: string;
 }) {
   const pathname = usePathname();
   return (
     <Link href={contactCtaHref(pathname)} className={className} onClick={onClick}>
       {icon}
-      {label}
+      {label ?? contactCtaLabel(pathname)}
     </Link>
   );
 }

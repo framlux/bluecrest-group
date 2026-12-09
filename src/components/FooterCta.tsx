@@ -3,10 +3,11 @@
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/site-config";
 import ContactCta from "@/components/ContactCta";
+import { isPaymentPage } from "@/lib/cta";
 
 /** Pages that already end on a form or their own closing call to action. */
 function endsWithOwnAsk(pathname: string) {
-  return ["/", "/contact", "/about", "/service-areas"].includes(pathname) || pathname.startsWith("/case-studies/");
+  return ["/", "/contact", "/about", "/service-areas"].includes(pathname) || pathname.startsWith("/case-studies/") || isPaymentPage(pathname);
 }
 
 /** The site's one footer call to action (item 10), skipped where the page has just asked. */

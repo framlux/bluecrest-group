@@ -6,6 +6,10 @@ export interface Service {
   shortDescription: string;
   /** Fills "discuss your ___ needs" on the page's Get Started form. */
   consultationPhrase: string;
+  /** Contact form dropdown value, where it differs from the menu name. */
+  formLabel?: string;
+  /** Has its own page under src/app instead of the standard layout in service-content.ts. */
+  customPage?: true;
   category: "accounting" | "cfo" | "tax";
   relatedSlugs: string[];
   updatedAt: string;
@@ -29,8 +33,8 @@ export const services: Service[] = [
     shortDescription: "Monthly bookkeeping, bank and credit card reconciliations, general ledger management, and historical cleanup that keep your books accurate and current.",
     consultationPhrase: "bookkeeping and reconciliation",
     category: "accounting",
-    relatedSlugs: ["fractional-controller-services", "payroll-and-hr-services", "accounting-system-setup"],
-    updatedAt: "2026-10-20",
+    relatedSlugs: ["fractional-controller-services", "payroll-and-hr-services", "merchant-account-management"],
+    updatedAt: "2026-12-08",
   },
   {
     slug: "payroll-and-hr-services",
@@ -38,17 +42,19 @@ export const services: Service[] = [
     shortDescription: "Payroll setup and ongoing processing across one or multiple locations, with payroll reporting, labor cost tracking by location, and payroll entries recorded to your general ledger.",
     consultationPhrase: "payroll and HR",
     category: "accounting",
-    relatedSlugs: ["bookkeeping-and-reconciliation", "merchant-processing", "accounting-system-setup"],
+    relatedSlugs: ["bookkeeping-and-reconciliation", "merchant-account-management", "accounting-system-setup"],
     updatedAt: "2026-10-20",
   },
   {
-    slug: "merchant-processing",
-    name: "Merchant and Credit Card Processing",
-    shortDescription: "Merchant and credit card processing through our direct ISO partnership, including for high-risk industries such as cannabis, peptides, and iGaming.",
-    consultationPhrase: "merchant and credit card processing",
+    slug: "merchant-account-management",
+    name: "Payment Management",
+    shortDescription: "A payment health audit, merchant account placement and stabilization, and ongoing payment oversight inside your monthly controller report.",
+    consultationPhrase: "payment management",
+    formLabel: "Credit Card Processing / Merchant Account Help",
+    customPage: true,
     category: "accounting",
-    relatedSlugs: ["bookkeeping-and-reconciliation", "sales-tax-compliance", "accounting-system-setup"],
-    updatedAt: "2026-10-20",
+    relatedSlugs: ["bookkeeping-and-reconciliation", "fractional-controller-services"],
+    updatedAt: "2026-12-08",
   },
   {
     slug: "accounting-system-setup",
@@ -151,6 +157,11 @@ export const serviceCategories = [
   { id: "cfo", name: "Fractional CFO Services", description: "Planning, analysis, and strategic financial leadership" },
   { id: "tax", name: "Tax Planning and Audit Readiness", description: "Tax planning coordination and audit preparation" },
 ] as const;
+
+/** The contact form value for a service. */
+export function serviceFormLabel(service: Service): string {
+  return service.formLabel ?? service.name;
+}
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);

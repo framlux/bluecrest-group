@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_SCRIPT_ID, Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
-import { serviceCategories, getServicesByCategory } from "@/data/services";
+import { serviceCategories, getServicesByCategory, serviceFormLabel } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 import { isTurnstileFailed, TURNSTILE_TIMEOUT_MS } from "@/lib/turnstile-status";
 
@@ -233,8 +233,8 @@ export default function ContactForm({
           {serviceCategories.map((category) => (
             <optgroup key={category.id} label={category.name}>
               {getServicesByCategory(category.id).map((service) => (
-                <option key={service.slug} value={service.name}>
-                  {service.name}
+                <option key={service.slug} value={serviceFormLabel(service)}>
+                  {serviceFormLabel(service)}
                 </option>
               ))}
             </optgroup>

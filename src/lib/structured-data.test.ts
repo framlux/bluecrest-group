@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  businessSchema, personSchema, serviceSchema, breadcrumbSchema, articleSchema,
+  businessSchema, personSchema, serviceSchema, breadcrumbSchema, articleSchema, faqPageSchema,
   serializeJsonLd, BUSINESS_ID, FOUNDER_ID, absoluteUrl,
 } from "./structured-data";
 
@@ -55,8 +55,12 @@ describe("page schemas", () => {
     expect(s.url).toBe(`${ORIGIN}/services/audit-preparation`);
   });
 
-  it("no longer offers FAQPage markup (item 1)", async () => {
-    expect(Object.keys(await import("./structured-data"))).not.toContain("faqSchema");
+  it("FAQPage markup carries each question and answer", () => {
+    expect(faqPageSchema([{ question: "Q?", answer: "A." }])).toEqual({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [{ "@type": "Question", name: "Q?", acceptedAnswer: { "@type": "Answer", text: "A." } }],
+    });
   });
 
   it("breadcrumbs are positioned and absolute", () => {

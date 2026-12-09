@@ -12,4 +12,6 @@ export const staticPages: StaticPage[] = [
   { path: "/service-areas", updatedAt: "2026-10-21" },
   { path: "/privacy", updatedAt: "2026-10-20" },
   { path: "/terms", updatedAt: "2026-10-20" },
+  // Service hubs are listed from services.ts; this is the hub's child page.
+  { path: "/services/merchant-account-management/stripe-account-closed", updatedAt: "2026-12-08" },
 ];

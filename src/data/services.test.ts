@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { services, serviceCategories, getRelatedServices, getServiceBySlug, getServicesByCategory } from "./services";
+import { services, serviceCategories, getRelatedServices, getServiceBySlug, getServicesByCategory, serviceFormLabel } from "./services";
 
 const CFO = "fractional-cfo-services";
 
@@ -9,7 +9,7 @@ describe("service catalogue (Developer Update List item 4)", () => {
       "Fractional Controller Services",
       "Bookkeeping and Reconciliation Services",
       "Payroll and HR Services",
-      "Merchant and Credit Card Processing",
+      "Payment Management",
       "Accounting Software Setup and Migration",
       "Startup Accounting and Finance",
       "Fractional CFO Services",
@@ -33,12 +33,13 @@ describe("service catalogue (Developer Update List item 4)", () => {
   });
 
   it("uses the item 4a-4c URLs", () => {
-    ["payroll-and-hr-services", "merchant-processing", "financial-planning-and-analysis"].forEach((slug) =>
+    ["payroll-and-hr-services", "merchant-account-management", "financial-planning-and-analysis"].forEach((slug) =>
       expect(getServiceBySlug(slug)).toBeDefined()
     );
     [
       "payroll-processing", "kpi-dashboards-reporting", "budgeting-and-forecasting", "scaling-growth-support",
       "month-end-close-financial-statements", "accounts-payable-receivable", "operational-efficiency-consulting",
+      "merchant-processing",
     ].forEach((slug) => expect(getServiceBySlug(slug)).toBeUndefined());
   });
 
@@ -59,6 +60,13 @@ describe("service catalogue (Developer Update List item 4)", () => {
     expect(new Set(related).size).toBe(related.length);
     expect(related.length).toBeGreaterThanOrEqual(2);
     expect(related.length).toBeLessThanOrEqual(4);
+  });
+
+  it("only Payment Management has its own form label and page", () => {
+    expect(services.filter((s) => s.formLabel).map((s) => [s.slug, serviceFormLabel(s)])).toEqual([
+      ["merchant-account-management", "Credit Card Processing / Merchant Account Help"],
+    ]);
+    expect(services.filter((s) => s.customPage).map((s) => s.slug)).toEqual(["merchant-account-management"]);
   });
 
   it.each(services.map((s) => [s.slug, s.consultationPhrase]))("%s consultation phrase keeps acronyms uppercase", (_s, p) => {

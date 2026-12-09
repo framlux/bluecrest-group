@@ -15,6 +15,8 @@ export const redirects: Redirect[] = [
     "month-end-close-financial-statements": "bookkeeping-and-reconciliation",
     "accounts-payable-receivable": "bookkeeping-and-reconciliation",
     "operational-efficiency-consulting": "accounting-system-setup",
+    // Replaced by the Payment Management hub (Dec 2026).
+    "merchant-processing": "merchant-account-management",
   }).map(([from, to]): Redirect => ({ source: `/services/${from}`, destination: `/services/${to}`, permanent: true })),
   ...[
     "irvine-ca", "costa-mesa-ca", "huntington-beach-ca", "laguna-beach-ca", "orange-ca",

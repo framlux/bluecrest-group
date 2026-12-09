@@ -99,6 +99,19 @@ export function articleSchema(input: {
   };
 }
 
+/** FAQPage markup, only on the Payment Management pages. Answers must be the visible answer text. */
+export function faqPageSchema(items: { question: string; answer: string }[]): JsonLdObject {
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]): JsonLdObject {
   return {
     "@context": CONTEXT,

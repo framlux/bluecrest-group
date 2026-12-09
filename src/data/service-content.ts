@@ -2,7 +2,7 @@ import type { Testimonial } from "@/data/testimonials";
 
 /**
  * Service page copy, approved in BlueCrest_Website_Content.docx (Oct 13, 2026).
- * Every page follows the standard layout (Developer Update List item 19):
+ * Every page here follows the standard layout (Developer Update List item 19):
  * intro, What's Included, How It Works, optional cards, Why Choose, optional pricing, FAQ.
  */
 export interface ServiceContent {
@@ -207,50 +207,6 @@ export const serviceContent: Record<string, ServiceContent> = {
         { question: "Do you integrate with time tracking systems?", answer: "Yes. We connect your time and attendance system to payroll so hours import directly, reducing manual entry and errors." },
         { question: "How much do payroll services cost?", answer: "Cost depends on your payroll platform and the level of HR and benefits support you need. After a free 15-minute consultation, we recommend the right setup and provide a proposal." },
         { question: "Can employees access their pay stubs online?", answer: "Yes. Employees can view pay stubs, W-2s, and tax documents through the payroll platform's secure employee portal." },
-      ],
-    },
-  },
-
-  "merchant-processing": {
-    intro: "We provide merchant and credit card processing through our direct ISO partnership, including for high-risk industries. We prepare the underwriting package and see the application through approval, then reconcile deposits in your books and analyze your sales data.",
-    whatsIncluded: {
-      heading: "What Our Merchant and Credit Card Processing Services Include",
-      bullets: [
-        "Merchant account setup",
-        "Credit and debit card processing for in-person and online sales",
-        "High-risk merchant accounts, including cannabis, peptides, and iGaming",
-        "Underwriting package preparation, including the financial statements and documentation processors require",
-        "Processing statement review to identify excess fees",
-        "Sales and processing data synced to your accounting software, with deposits and fees reconciled to your books",
-        "Sales data analysis to track profit margins, evaluate pricing, and compare top-selling and slow-moving products",
-        "CRM, point-of-sale, and online sales system setup and management",
-      ],
-    },
-    process: {
-      heading: "How Our Merchant Processing Services Work",
-      steps: [
-        { heading: "Application and Underwriting", content: "We review your business, prepare the financial statements and documentation underwriters require, and submit your application." },
-        { heading: "Account and Systems Setup", content: "Once you're approved, we set up your merchant account and connect it to your CRM, point-of-sale, and online sales systems, and manage those systems as you grow." },
-        { heading: "Accounting Integration", content: "We sync your sales and processing data to your accounting software so deposits and fees post automatically." },
-        { heading: "Reconciliation and Analysis", content: "Each month, we reconcile deposits and fees to your books and analyze your sales data for margins, pricing, and product performance." },
-      ],
-    },
-    whyChoose: {
-      heading: "Why Choose Our Merchant Processing Services",
-      paragraphs: [
-        "We prepare the financial statements underwriters review, which gives businesses in high-risk industries a stronger application from the start. After approval, you have a direct contact for your account instead of a processor's call center.",
-        "We also check your processing statements for fees you shouldn't be paying, and we use your sales data to show which products earn the most and where your pricing could change.",
-      ],
-    },
-    faq: {
-      heading: "Frequently Asked Questions About Merchant and Credit Card Processing",
-      items: [
-        { question: "What makes a business high-risk for merchant processing?", answer: "Processors weigh industry, chargeback history, regulatory status, and sales model. Industries such as cannabis, peptides, and iGaming are commonly classified as high-risk." },
-        { question: "How long does merchant account approval take?", answer: "Timing depends on the processor's underwriting review and how complete your application is. A complete underwriting package helps avoid delays." },
-        { question: "What documents do I need to apply?", answer: "Typically business formation documents, owner identification, bank statements, recent processing statements, and financial statements. We prepare and organize the package for you." },
-        { question: "Can I switch from my current processor?", answer: "Yes. We review your current processing statements and, if switching makes sense, set up the new account and manage the transition." },
-        { question: "Will my processing data sync with my accounting software?", answer: "Yes. Sales, deposits, and fees sync to QuickBooks, Xero, NetSuite, and other platforms, and we reconcile them to your books each month." },
-        { question: "How much does merchant processing cost?", answer: "Rates depend on your industry, sales volume, risk profile, and card mix. After a free 15-minute consultation, we review your business and provide a quote." },
       ],
     },
   },

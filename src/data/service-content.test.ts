@@ -5,18 +5,20 @@ import { testimonials } from "./testimonials";
 
 const NO_PRICING = [
   "payroll-and-hr-services",
-  "merchant-processing",
   "accounting-system-setup",
   "financial-modeling",
   "mergers-acquisitions-advisory",
 ];
 
 describe("service page content (Developer Update List item 19)", () => {
-  it("covers exactly the 14 services", () => {
-    expect(Object.keys(serviceContent).sort()).toEqual(services.map((s) => s.slug).sort());
+  const standard = services.filter((s) => !s.customPage);
+
+  it("covers exactly the 13 services on the standard layout", () => {
+    expect(standard).toHaveLength(13);
+    expect(Object.keys(serviceContent).sort()).toEqual(standard.map((s) => s.slug).sort());
   });
 
-  it.each(services.map((s) => [s.slug]))("%s follows the standard layout", (slug) => {
+  it.each(standard.map((s) => [s.slug]))("%s follows the standard layout", (slug) => {
     const c = getServiceContent(slug)!;
     expect(c.intro).not.toContain("\n");
     expect(c.whatsIncluded.bullets.length).toBeGreaterThan(0);
@@ -29,7 +31,7 @@ describe("service page content (Developer Update List item 19)", () => {
     expect(costFaq).toBe(!c.pricing);
   });
 
-  it.each(services.map((s) => [s.slug]))("%s has pricing only where the docs keep it", (slug) => {
+  it.each(standard.map((s) => [s.slug]))("%s has pricing only where the docs keep it", (slug) => {
     const pricing = getServiceContent(slug)!.pricing;
     if (NO_PRICING.includes(slug)) {
       expect(pricing).toBeUndefined();

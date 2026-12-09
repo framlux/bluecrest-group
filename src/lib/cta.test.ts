@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { contactCtaHref, CONTACT_CTA_LABEL } from "./cta";
+import { contactCtaHref, contactCtaLabel, CONTACT_CTA_LABEL } from "./cta";
 
 describe("contactCtaHref", () => {
   it("scrolls in place on the contact page", () => {
@@ -13,6 +13,15 @@ describe("contactCtaHref", () => {
   });
   it("label is Book a 15-Min Call", () => {
     expect(CONTACT_CTA_LABEL).toBe("Book a 15-Min Call");
+    expect(contactCtaLabel("/services/bookkeeping-and-reconciliation")).toBe("Book a 15-Min Call");
+    expect(contactCtaLabel(null)).toBe("Book a 15-Min Call");
+  });
+  it("Payment Management pages ask for the audit and use the form on the page", () => {
+    ["/services/merchant-account-management", "/services/merchant-account-management/stripe-account-closed"].forEach((p) => {
+      expect(contactCtaLabel(p)).toBe("Request a Payment Health Audit");
+      expect(contactCtaHref(p)).toBe("#contact-form");
+    });
+    expect(contactCtaLabel("/services/merchant-account-management-other")).toBe("Book a 15-Min Call");
   });
 });
 
