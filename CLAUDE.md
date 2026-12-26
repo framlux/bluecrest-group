@@ -27,6 +27,7 @@ pnpm test             # Vitest (one run); pnpm test:watch to iterate
 - **Tag Manager**: GTM (`src/lib/gtm.ts`) loads from the root layout on every page: the script in `<head>`, the noscript iframe first in `<body>`.
 - **Meta descriptions**: The 13 standard-layout service pages render none (the Payment Management pages use the pack's). `buildMetadata()` without a `description` returns `description: null` so the layout default isn't inherited.
 - **Icons and previews**: favicon set, `apple-touch-icon.png`, `og-image-1200x630.png` (og/twitter image), and `logo-square-512.png` (JSON-LD logo) live at the root of `public/`.
+- **Email signature images**: `public/email-signatures/` holds the BlueCrest and Velora signature images (logo and divider in one PNG each), hotlinked from staff email signatures (nothing in the code references them). Don't rename, move, or delete them: sent emails load them from these URLs.
 - **Font**: Poppins (`next/font/google`) + Harabara Mais Demo for brand headlines. Its `@font-face` is in `globals.css` and the woff is preloaded from fonts.cdnfonts.com in the root layout (no render-blocking stylesheet); keep the two URLs in sync. It is not self-hosted because the Demo license is unconfirmed.
 - **Path alias**: `@/*` maps to `./src/*`
 
